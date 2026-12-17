@@ -1,0 +1,105 @@
+.gifting-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.2vw, 20px);
+}
+.gifting-card {
+  --tint: #efe1df;
+  --wash: #f3e8e5;
+  --accent: #754758;
+  display: grid;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  width: 100%; min-width: 0;
+  aspect-ratio: 2.4;
+  min-height: 110px;
+  border-radius: 17px;
+  background: var(--tint);
+  color: var(--plum);
+  box-shadow: 0 2px 5px rgb(64 33 44 / 6%), 0 6px 14px -10px rgb(64 33 44 / 16%);
+}
+.gifting-card[data-tone="champagne"] { --tint: #f1e8d9; --wash: #f6f0e6; --accent: #836642; }
+.gifting-card[data-tone="rose"] { --tint: #e9d6da; --wash: #f4e7e7; --accent: #854454; }
+.gifting-card[data-tone="lilac"] { --tint: #e7e1e9; --wash: #f1ebf1; --accent: #70607f; }
+.gifting-card[data-tone="mist"] { --tint: #e2e8e7; --wash: #eef1ed; --accent: #536c70; }
+.gifting-card[data-tone="sage"] { --tint: #e5e9de; --wash: #f0f2ea; --accent: #667554; }
+.gifting-card[data-tone="ivory"] { --tint: #eee9df; --wash: #f9f6ef; --accent: #7c7057; }
+.gifting-card[data-tone="peach"] { --tint: #efdfd6; --wash: #f6eeea; --accent: #896049; }
+
+.gifting-art, .gifting-card::before {
+  position: absolute; inset: 0 0 0 auto;
+  width: 46%; pointer-events: none;
+  clip-path: polygon(23% 0, 100% 0, 100% 100%, 0 100%);
+}
+.gifting-card::before {
+  content: ""; width: 48%; background: var(--wash);
+}
+.gifting-art { background: var(--wash); }
+.gifting-art img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: 52% 50%; mix-blend-mode: multiply;
+}
+.gifting-label {
+  display: grid; justify-items: start; align-content: center;
+  gap: clamp(8px, .85vw, 13px);
+  position: relative;
+  padding: 10px 0 12px clamp(13px, 1.3vw, 23px);
+  width: 56%;
+}
+.gifting-symbol { color: var(--accent); }
+.gifting-name {
+  font: 600 clamp(1.3rem, 1.65vw, 1.85rem)/1.06 var(--serif);
+  letter-spacing: -.035em;
+}
+.gifting-card[data-tone="peach"] .gifting-name { font-size: clamp(1rem, 7.5cqw, 1.7rem); }
+.gifting-card:focus-visible { outline: 2px solid var(--plum); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .gifting-card { transition: transform .32s ease-out, box-shadow .32s ease-out; }
+  .gifting-art img { transition: transform .55s cubic-bezier(.2,.65,.2,1); }
+  .gifting-card:focus-visible { transform: translateY(-3px); }
+  .gifting-card:focus-visible .gifting-art img { transform: scale(1.035); }
+  .gifting-card:active { transform: translateY(1px); }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference) {
+  .gifting-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 9px rgb(64 33 44 / 7%), 0 11px 20px -10px rgb(64 33 44 / 17%);
+  }
+  .gifting-card:hover .gifting-art img { transform: scale(1.035); }
+  .gifting-card:active { transform: translateY(1px); }
+}
+@media (max-width: 959px) {
+  .gifting-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gifting-card { max-height: 165px; }
+  .gifting-name { font-size: clamp(1.35rem, 3.1vw, 1.85rem); }
+  .gifting-card[data-tone="peach"] .gifting-name { font-size: clamp(1.2rem, 2.8vw, 1.7rem); }
+}
+@media (max-width: 559px) {
+  .gifting-grid { grid-template-columns: 1fr; gap: 11px; }
+  .gifting-card { aspect-ratio: 2.85; min-height: 102px; max-height: 145px; }
+  .gifting-label { padding-left: 21px; gap: 7px; }
+  .gifting-name { font-size: clamp(1.4rem, 6.2vw, 1.8rem); }
+  .gifting-card[data-tone="peach"] .gifting-name { font-size: clamp(1.3rem, 5.8vw, 1.65rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gifting-grid.revealed { animation: none; }
+  .gifting-card, .gifting-art img { transition: none; }
+}
+
+
+.gifting-description {
+  display: block;
+  max-width: 95%;
+  color: inherit;
+  opacity: .78;
+  font: 400 clamp(10px, .78vw, 12px)/1.35 var(--sans, Arial, sans-serif);
+}
+.gifting-label { gap: clamp(5px, .55vw, 9px); }
+@media (max-width: 959px) {
+  .gifting-description { font-size: 11px; }
+}
+
+.gifting-art picture { display:block; width:100%; height:100%; }

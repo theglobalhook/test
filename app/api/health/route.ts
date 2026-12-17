@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server";
+export async function GET(){return NextResponse.json({ok:true,service:"the-global-hook",runtime:process.version,integrations:{firebaseAdmin:!!(process.env.FIREBASE_PROJECT_ID&&process.env.FIREBASE_CLIENT_EMAIL&&process.env.FIREBASE_PRIVATE_KEY),imagekit:!!(process.env.IMAGEKIT_PRIVATE_KEY&&process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY),razorpay:!!(process.env.RAZORPAY_KEY_ID&&process.env.RAZORPAY_KEY_SECRET&&process.env.RAZORPAY_WEBHOOK_SECRET),metaCapi:!!(process.env.META_CAPI_ACCESS_TOKEN&&process.env.META_PIXEL_ID)}})}
