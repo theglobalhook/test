@@ -1,0 +1,94 @@
+.tgh-card, .tgh-carousel {
+  --product-velvet: var(--plum, #4b1428);
+  --card-paper: var(--paper, #fffdfc);
+  color: #191718;
+}
+.tgh-card { position: relative; min-width: 0; }
+.tgh-photo {
+  --control-width: clamp(108px, 24vw, 128px);
+  --control-height: 44px;
+  --gap: 6px;
+  --pocket-w: calc(var(--control-width) + var(--gap));
+  --pocket-h: calc(var(--control-height) + var(--gap));
+  --bend: calc(var(--control-height) / 2 + var(--gap));
+  --fillet: 12px;
+  position: relative; border-radius: 18px; aspect-ratio: .93;
+}
+.tgh-photo img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  background: var(--studio); border-radius: inherit;
+  /* Two rounded arms meet a concave arc around the control. Only the photograph is masked. */
+  --solid: linear-gradient(#000 0 0);
+  --end: radial-gradient(circle at 0 0, #000 calc(var(--fillet) - .5px), transparent calc(var(--fillet) + .5px));
+  mask:
+    var(--solid) left top / calc(100% - var(--pocket-w) - var(--fillet)) 100%,
+    var(--solid) left top / calc(100% - var(--pocket-w)) calc(100% - var(--fillet)),
+    var(--end) right var(--pocket-w) bottom 0 / var(--fillet) var(--fillet),
+    var(--solid) left top / 100% calc(100% - var(--pocket-h) - var(--fillet)),
+    var(--solid) left top / calc(100% - var(--fillet)) calc(100% - var(--pocket-h)),
+    var(--end) right 0 bottom var(--pocket-h) / var(--fillet) var(--fillet),
+    radial-gradient(circle at 100% 100%, transparent calc(var(--bend) - .5px), #000 calc(var(--bend) + .5px))
+      right calc(var(--pocket-w) - var(--bend)) bottom calc(var(--pocket-h) - var(--bend)) / var(--bend) var(--bend);
+  mask-repeat: no-repeat;
+}
+.tgh-discount {
+  position: absolute; top: 12px; left: 12px; padding: 5px 9px;
+  border-radius: 999px; color: var(--product-velvet); background: var(--card-paper);
+  font: 600 .72rem/1.2 var(--sans, sans-serif);
+}
+.tgh-heart, .tgh-add, .tgh-controls button {
+  display: inline-grid; place-items: center; box-sizing: border-box; cursor: pointer;
+  border: 0; border-radius: 999px; font-family: var(--sans, sans-serif);
+}
+.tgh-heart {
+  position: absolute; z-index: 2; right: 5px; top: 5px; width: 44px; height: 44px;
+  padding: 0; background: radial-gradient(circle, var(--card-paper) 53%, transparent 55%);
+  color: var(--product-velvet);
+}
+.tgh-corner {
+  position: absolute; right: 0; bottom: 0; z-index: 2;
+  width: var(--control-width); height: var(--control-height);
+}
+.tgh-add, .tgh-quantity {
+  width: 100%; height: 100%; margin: 0; padding: 0;
+  background: var(--product-velvet); color: #fff; border-radius: 999px;
+  font: 600 .86rem/1 var(--sans, sans-serif);
+}
+.tgh-quantity {
+  display: grid; grid-template-columns: 1fr 2ch 1fr; align-items: center;
+  text-align: center; font-variant-numeric: tabular-nums;
+}
+.tgh-quantity button {
+  display: grid; place-items: center; height: 100%; color: inherit; border-radius: 999px;
+}
+.tgh-quantity button:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+.tgh-add:disabled { opacity: .65; cursor: default; }
+.tgh-name { margin: .55rem 0 .12rem; color: #171516; font: 600 1rem/1.25 var(--sans,sans-serif); }
+.tgh-name a { color: inherit; text-decoration: none; }
+.tgh-name a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 18px; }
+.tgh-card .prices { display: flex; flex-wrap: wrap; gap: .55rem; align-items: baseline; color: #191718; font: .91rem/1.4 var(--sans,sans-serif); }
+.tgh-card .prices del { font-size: .83rem; color: #696469; }
+.tgh-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * var(--track-gap)) / 4);
+  --track-gap: clamp(10px, 1.4vw, 22px);
+  align-items: start; gap: var(--track-gap); overflow-x: auto;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none; padding: 4px 0;
+}
+.tgh-track::-webkit-scrollbar { display: none; }
+.tgh-track > * { scroll-snap-align: start; }
+.tgh-controls { display: flex; gap: 4px; justify-content: flex-end; margin-top: 8px; }
+.tgh-controls button { width: 44px; height: 44px; padding: 0; color: white;
+  background: radial-gradient(circle, var(--product-velvet) 48%, transparent 50%); }
+.tgh-controls button:disabled { opacity: .3; cursor: default; }
+.tgh-heart:focus-visible, .tgh-add:focus-visible, .tgh-controls button:focus-visible, .tgh-track:focus-visible,
+.tgh-name a:focus-visible::after { outline: 2px solid var(--product-velvet); outline-offset: -3px; }
+.tgh-add:focus-visible { outline-color: white; }
+@media (max-width: 980px) {
+  .tgh-track { grid-auto-columns: calc((100% - 2 * var(--track-gap)) / 3); }
+}
+@media (max-width: 640px) {
+  .tgh-track { grid-auto-columns: calc((100% - var(--track-gap)) / 2); }
+  .tgh-photo { border-radius: 14px; }
+  .tgh-name { font-size: .94rem; }
+}

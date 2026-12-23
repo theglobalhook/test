@@ -1,0 +1,10 @@
+div.pending {
+  min-height: 54svh; display: grid; align-content: center; justify-items: center;
+  gap: .8rem; color: var(--plum,#4b1428); font: 500 1rem/1.4 var(--sans);
+}
+.line { border-radius: 8px; width: 7rem; height: 3px; background: #efe6e8; overflow: hidden; }
+.line::after { content: ""; display: block; width: 45%; height: 100%; border-radius: inherit; background: #92566d; }
+@media (prefers-reduced-motion: no-preference) {
+  .line::after { animation: progress 1s ease-in-out infinite alternate; }
+  @keyframes progress { to { transform: translateX(122%); } }
+}

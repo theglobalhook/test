@@ -1,0 +1,19 @@
+.bag { padding-block: clamp(3rem,8vw,6rem); }
+.flower { width: 68px; height: 78px; color: #77736f; }
+.explore {
+  display: inline-flex; align-items: center; justify-content: center; gap: .9rem;
+  min-height: 46px; padding: .7rem 1.35rem; border-radius: 16px;
+  color: #fff; background: var(--plum,#4b1428); font: 600 .95rem/1.3 var(--sans);
+  box-shadow: 0 4px 13px -8px #4b142870; text-decoration: none;
+}
+.explore:focus-visible { outline: 2px solid var(--plum); outline-offset: 4px; }
+.explore:hover { background: #62283d; }
+@media (prefers-reduced-motion: no-preference) {
+  .bloom { transform-origin: 46px 24px; animation: nod 5.8s ease-in-out infinite alternate; }
+  .nearPetal, .farPetal { transform-box: fill-box; transform-origin: center; animation: drift 4.8s ease-in-out infinite alternate; }
+  .farPetal { animation-delay: -2.6s; animation-duration: 6s; }
+  .explore span { transition: transform .22s ease; }
+  .explore:is(:hover,:focus-visible) span { transform: translate(2px,-2px); }
+  @keyframes nod { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
+  @keyframes drift { from { transform: translate(-.6px,-1px) rotate(-5deg); } to { transform: translate(1.2px,2px) rotate(7deg); } }
+}

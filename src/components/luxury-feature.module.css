@@ -1,0 +1,81 @@
+.feature {
+  display: grid;
+  grid-template-columns: minmax(280px, .94fr) minmax(0, 1.82fr);
+  gap: clamp(9px, 1vw, 16px);
+  --radius: clamp(20px, 2vw, 34px);
+}
+.copy, .viewer { border-radius: var(--radius); overflow: hidden; }
+.copy {
+  position: relative; isolation: isolate; display: flex; flex-direction: column;
+  align-items: stretch; justify-content: flex-end;
+  padding: clamp(92px, 9vw, 145px) clamp(22px, 2.65vw, 44px) clamp(22px, 2.5vw, 38px);
+  background: var(--plum, #4b1428); color: #fff;
+}
+.thread {
+  position: absolute; left: 0; top: 0; width: 100%; height: clamp(80px, 9.5vw, 150px);
+  fill: none; stroke: white; stroke-width: 4; pointer-events: none;
+}
+.thread path { vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.label {
+  font: 600 clamp(.65rem,.78vw,.83rem)/1.4 var(--sans);
+  text-transform: uppercase; letter-spacing: .16em; color: #efccd3;
+}
+.words h2 {
+  color: #fff; font: 500 clamp(3.25rem, 5.1vw, 5.8rem)/.88 var(--serif);
+  letter-spacing: -.055em; margin: .22em 0 .28em;
+}
+.words h2 em { display: block; font-weight: 400; }
+.description {
+  color: #f2dfe4; max-width: 32ch; font: 400 clamp(.88rem,1.06vw,1.08rem)/1.48 var(--sans);
+}
+.explore {
+  display: flex; gap: 5px; width: 100%; margin-top: clamp(24px,3.5vw,62px);
+  color: #1d1719; border-radius: 99px; font: 600 .89rem/1.25 var(--sans);
+}
+.explore span, .explore i {
+  min-height: 46px; background: white; border-radius: 99px;
+  display: flex; align-items: center; justify-content: center;
+}
+.explore span { flex: 1; padding: .68em 1em; }
+.explore i { width: 46px; flex: none; color: #141414; }
+.explore:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.viewer {
+  position: relative; min-width: 0; min-height: 100%; aspect-ratio: 1.55;
+  background: #987267 url("/media/luxury/flower-study.webp") center / cover no-repeat;
+}
+.viewer video {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: 48% 50%;
+}
+.playback {
+  position: absolute; right: 13px; bottom: 13px; width: 44px; height: 44px;
+  display: grid; place-items: center; border: 1px solid rgb(255 255 255 / 58%);
+  border-radius: 50%; color: #211a1c; background: rgb(255 253 252 / 91%);
+}
+.playback:focus-visible { outline: 2px solid var(--plum); outline-offset: -4px; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .explore svg { transition: transform .23s ease; }
+  .explore:hover svg { transform: translate(2px,-2px); }
+}
+@media (max-width: 850px) and (min-width: 681px) {
+  .feature { grid-template-columns: minmax(250px, .85fr) minmax(0, 1.15fr); }
+  .words h2 { font-size: clamp(2.9rem,6vw,3.6rem); }
+}
+@media (max-width: 680px) {
+  .feature { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .copy { padding: clamp(72px,18vw,102px) clamp(21px,6vw,34px) 22px; }
+  .thread { height: clamp(58px,15vw,85px); }
+  .words h2 { font-size: clamp(2.8rem,10vw,3.75rem); }
+  .words h2 em { display: inline; }
+  .explore { max-width: 345px; margin-top: 21px; }
+  .viewer { aspect-ratio: 1.5; }
+}
+
+/* Global Hook luxury link */
+.explore:is(:hover,:focus-visible) span { background: #fff0f3; color: #4b1428; }
+.explore:is(:hover,:focus-visible) i { background: #231d20; color: #fff; box-shadow: inset 0 0 0 1px #ead8df; }
+@media (prefers-reduced-motion: no-preference) {
+  .explore :is(span,i,svg) { transition: background-color .2s, color .2s, box-shadow .2s, transform .2s ease-out; }
+  .explore:is(:hover,:focus-visible) svg { transform: translate(2px,-2px); }
+  .explore:active { transform: translateY(1px); }
+}

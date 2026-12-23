@@ -1,0 +1,148 @@
+.flower-mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(5, clamp(90px, 7vw, 112px));
+  grid-template-areas:
+    "mini mini classic grand"
+    "mini mini classic grand"
+    "vase stem classic grand"
+    "vase stem gift gift"
+    "vase stem gift gift";
+  gap: clamp(10px, 1.1vw, 18px);
+}
+.flower-tile {
+  --pad: clamp(16px, 1.7vw, 30px);
+  --angle: 0deg;
+  --aperture: 48% 48% 5px 5px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--pad);
+  border-radius: 18px;
+  color: var(--type-ink);
+  background: linear-gradient(130deg, var(--tint), var(--shade));
+}
+.flower-mini {
+  grid-area: mini; --tint: #fcece7; --shade: #ecc8c8; --type-ink: #58263a;
+  --aperture: 49% 49% 12px 12px; --angle: 5deg;
+}
+.flower-classic {
+  grid-area: classic; --tint: #eae3f0; --shade: #c2adc9; --type-ink: #392a45;
+  --aperture: 48% 48% 8% 8%; --angle: -4deg;
+}
+.flower-grand {
+  grid-area: grand; --tint: #693745; --shade: #401a30; --type-ink: #fff1dc;
+  --aperture: 50%; --angle: 6deg;
+}
+.flower-vase {
+  grid-area: vase; --tint: #e1ebdf; --shade: #acc6b4; --type-ink: #203e35;
+  --aperture: 50% 50% 9px 9px; --angle: 0deg;
+}
+.flower-stem {
+  grid-area: stem; --tint: #fff5d5; --shade: #ebd495; --type-ink: #52401e;
+  --aperture: 50%; --angle: -8deg;
+}
+.flower-gift {
+  grid-area: gift; --tint: #f9e8d8; --shade: #ebc1ab; --type-ink: #532f2e;
+  --aperture: 12px 40% 12px 12px; --angle: -5deg;
+}
+.flower-tile-copy { position: relative; z-index: 1; }
+.flower-tile h3 {
+  color: inherit;
+  font: 500 clamp(1.85rem, 2.65vw, 3.05rem)/.98 var(--serif);
+  letter-spacing: -.045em;
+}
+.flower-tile-copy p {
+  margin-top: 7px;
+  font: 400 clamp(.8rem, .94vw, .99rem)/1.35 var(--sans);
+  text-wrap: pretty;
+}
+.flower-print {
+  position: absolute;
+  right: 8%; bottom: 8%;
+  width: 68%; height: 60%;
+  border-radius: var(--aperture);
+  transform: rotate(var(--angle));
+}
+.flower-print::before {
+  content: ""; position: absolute; inset: -5px;
+  border: 1px solid currentColor; opacity: .36;
+  border-radius: inherit;
+}
+.flower-print img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: inherit;
+}
+.flower-mini .flower-tile-copy, .flower-gift .flower-tile-copy { width: 47%; }
+.flower-mini .flower-print, .flower-gift .flower-print {
+  right: 6%; bottom: -5%; width: 44%; height: 96%;
+}
+.flower-shop {
+  position: relative; z-index: 1; display: inline-flex; gap: .65em;
+  align-items: center; justify-content: center; width: fit-content;
+  padding: .45rem .95rem; min-height: 44px; border-radius: 99px;
+  color: white; background: var(--plum, #4b1428);
+  font: 600 .82rem/1.2 var(--sans); text-decoration: none;
+}
+.flower-grand .flower-shop { color: #492437; background: #fff1dc; }
+.flower-shop:focus-visible { outline: 2px solid var(--type-ink); outline-offset: 3px; }
+
+@media (max-width: 960px) {
+  .flower-mosaic {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-rows: auto;
+    grid-template-areas: "mini mini" "classic grand" "vase stem" "gift gift";
+  }
+  .flower-tile { min-height: clamp(245px, 44vw, 335px); }
+  .flower-mini, .flower-gift { min-height: clamp(178px, 28vw, 230px); }
+  .flower-tile h3 { font-size: clamp(1.65rem, 4.3vw, 2.5rem); }
+}
+@media (min-width: 370px) and (max-width: 550px) {
+  .flower-tile { --pad: 13px; }
+  .flower-tile:not(.flower-mini):not(.flower-gift) {
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+    justify-content: stretch; min-height: 285px;
+  }
+  .flower-tile:not(.flower-mini):not(.flower-gift) .flower-print {
+    position: relative; right: auto; bottom: auto;
+    align-self: stretch; width: auto; height: auto; margin: 10px 9px 12px 15px;
+  }
+  .flower-tile:not(.flower-mini):not(.flower-gift) .flower-print img { position: absolute; inset: 0; }
+  .flower-mini .flower-print, .flower-gift .flower-print { height: 91%; }
+  .flower-tile h3 { font-size: 1.65rem; }
+  .flower-shop { font-size: .77rem; padding-inline: .75rem; }
+}
+@media (max-width: 369px) {
+  .flower-mosaic {
+    grid-template-columns: 1fr;
+    grid-template-areas: "mini" "classic" "grand" "vase" "stem" "gift";
+  }
+  .flower-tile { min-height: 180px; --pad: 16px; }
+  .flower-tile .flower-tile-copy { width: 49%; }
+  .flower-tile .flower-print { width: 40%; height: 72%; bottom: 11%; right: 6%; }
+}
+
+.flower-mosaic .flower-tile.revealed { animation: none; }
+@keyframes flower-print-enter {
+  from { translate: 0 10px; rotate: -2deg; }
+  to { translate: 0 0; rotate: 0deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flower-tile.revealed .flower-print { animation: flower-print-enter .85s ease-out backwards; }
+  .flower-tile.revealed:nth-child(2n) .flower-print { animation-delay: .12s; }
+  .flower-tile.revealed:nth-child(3n) .flower-print { animation-delay: .2s; }
+  .flower-print { transition: transform .65s cubic-bezier(.2,.65,.2,1); }
+  .flower-shop svg { transition: transform .24s ease-out; }
+  .flower-tile:focus-within .flower-print { transform: translateY(-3px) rotate(0deg); }
+  .flower-shop:active { transform: translateY(1px) scale(.98); }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference) {
+  .flower-tile:hover .flower-print { transform: translateY(-3px) rotate(0deg) scale(1.025); }
+  .flower-shop:hover svg { transform: translate(2px, -2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flower-tile.revealed, .flower-shop { animation: none; transition: none; }
+}
